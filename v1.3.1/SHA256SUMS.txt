@@ -1,0 +1,2 @@
+0be2cfee4c333af4c0c1f95d4f65ceda6e2a5e7ca078bf72ebd0f177d6041eca  QingRun.exe
+4337df27a1cd092539d68e7e11813f0934ebb232fb5058498f279e5900ee708e  QingRun-win-x64.zip
