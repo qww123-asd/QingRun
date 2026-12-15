@@ -1,0 +1,188 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="轻润 · 微信文字助手" Width="578" SizeToContent="Height" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+ <Border Style="{StaticResource Shell}">
+ <StackPanel>
+  <Grid Height="63" Background="Transparent" Name="Handle">
+    <StackPanel Orientation="Horizontal" Margin="24,0,0,0">
+     <Image Source="{StaticResource Mark}" Height="32" Width="32"/>
+     <TextBlock Text="轻润" FontSize="19" FontWeight="DemiBold" Margin="10,0,0,1" VerticalAlignment="Center"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="14,0,0,0">
+      <RadioButton Name="WriteTab" Style="{StaticResource Nav}" Content="润色" GroupName="Page" IsChecked="True"/>
+      <RadioButton Name="SettingsTab" Style="{StaticResource Nav}" Content="微信设置" GroupName="Page"/>
+      <RadioButton Name="ApiTab" Style="{StaticResource Nav}" Content="模型服务" GroupName="Page"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,14,0">
+     <Button Name="Min" Content="&#xE921;" Style="{StaticResource Bare}" FontFamily="Segoe MDL2 Assets" ToolTip="最小化" Width="32" FontSize="11"/>
+     <Button Name="Hide" Content="&#xE8BB;" Style="{StaticResource Bare}" FontFamily="Segoe MDL2 Assets" ToolTip="收起" Width="32" FontSize="11"/>
+    </StackPanel>
+  </Grid>
+  <Border Height="1" Background="{StaticResource Line}"/>
+  <StackPanel Margin="26,0,26,0">
+   <StackPanel Name="WritePage" Margin="0,22,0,20">
+    <Grid Height="45">
+      <StackPanel VerticalAlignment="Center">
+       <TextBlock Text="微信选区润色" FontWeight="DemiBold" FontSize="19"/>
+       <TextBlock Text="选中文字，按快捷键，点选一句就能替换。" Style="{StaticResource Meta}" Margin="0,4,0,0" FontSize="12.5"/>
+      </StackPanel>
+      <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
+       <Border Style="{StaticResource Keycap}"><TextBlock Text="Ctrl" FontFamily="Segoe UI Semibold"/></Border>
+       <Border Style="{StaticResource Keycap}"><TextBlock Text="Alt" FontFamily="Segoe UI Semibold"/></Border>
+       <Border Style="{StaticResource Keycap}" MinWidth="29"><TextBlock Name="KeyLetter" Text="J" HorizontalAlignment="Center" FontFamily="Segoe UI Semibold"/></Border>
+      </StackPanel>
+    </Grid>
+    <Grid Margin="0,24,-5,12">
+     <Border Background="#F2F2F8" CornerRadius="10" Padding="3" HorizontalAlignment="Left">
+      <UniformGrid Rows="1" Columns="3">
+       <RadioButton Name="Polite" Content="礼貌委婉" GroupName="Tone" Style="{StaticResource Tab}"/>
+       <RadioButton Name="Natural" Content="自然聊天" GroupName="Tone" Style="{StaticResource Tab}"/>
+       <RadioButton Name="Concise" Content="简洁直接" GroupName="Tone" Style="{StaticResource Tab}"/>
+      </UniformGrid>
+     </Border>
+     <Button Name="Prompt" Content="查看提示词" Style="{StaticResource Bare}" HorizontalAlignment="Right" FontSize="12.5"/>
+    </Grid>
+    <Border Name="PromptArea" Visibility="Collapsed" Padding="12" BorderBrush="{StaticResource Line}" CornerRadius="11" Background="#F9F9FD" BorderThickness="1">
+     <TextBox Name="PromptText" Height="225" IsReadOnly="True" Background="Transparent" BorderThickness="0" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap" TextBlock.LineHeight="22" FontSize="13" Foreground="{StaticResource Ink}"/>
+    </Border>
+    <Border Name="Trial" CornerRadius="12" BorderThickness="1" Padding="13,12,13,12" Background="White">
+     <Border.Style><Style TargetType="Border">
+        <Setter Property="BorderBrush" Value="#D9DBE8"/>
+        <Style.Triggers><Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter Property="BorderBrush" Value="#9287F5"/></Trigger></Style.Triggers>
+     </Style></Border.Style>
+     <StackPanel>
+      <Grid Margin="2,0,1,9">
+       <TextBlock Name="AreaTitle" Text="试写" Style="{StaticResource Meta}" FontWeight="DemiBold" Foreground="#6159CC"/>
+       <TextBlock Name="Count" HorizontalAlignment="Right" Style="{StaticResource Meta}" FontFamily="Segoe UI"/>
+      </Grid>
+      <Grid>
+       <TextBlock Name="Placeholder" FontSize="15" Text="在这里试写一段话…" Margin="3,1" Foreground="#989BAD" IsHitTestVisible="False" Visibility="Collapsed"/>
+       <TextBox Name="Draft" Style="{StaticResource Entry}" FontSize="16" VerticalContentAlignment="Top" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="69" MaxHeight="100" VerticalScrollBarVisibility="Auto" MaxLength="2000" TextBlock.LineHeight="25" Text="麻烦今天下班之前把修改后的表格发给我一下"/>
+      </Grid>
+      <Grid Margin="0,8,0,0">
+       <Button Name="Clear" Style="{StaticResource Bare}" Content="清空" HorizontalAlignment="Left" FontSize="12.5"/>
+       <Button Name="Try" Content="开始润色" Style="{StaticResource Primary}" HorizontalAlignment="Right" MinWidth="100" Height="35"/>
+      </Grid>
+     </StackPanel>
+    </Border>
+    <StackPanel Name="ResultArea" Visibility="Collapsed" Margin="0,16,0,0">
+      <TextBlock Name="TestMeta" Style="{StaticResource Meta}" Margin="2,0,0,6"/>
+      <ScrollViewer Name="TrialScroll" VerticalScrollBarVisibility="Auto" MaxHeight="168" HorizontalScrollBarVisibility="Disabled">
+       <StackPanel Name="TrialChoices"/>
+      </ScrollViewer>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="2,15,0,0">
+      <Path Data="M 2,5 L2,3 A3,3 0 0 1 8,3 L8,5 M0,5 L10,5 10,12 0,12 Z" Stroke="#85899D" StrokeThickness="1.15" VerticalAlignment="Center"/>
+      <TextBlock Name="Privacy" Text="仅在你触发润色时提交文字，消息由你发送。" Margin="8,0,0,0" Style="{StaticResource Meta}" TextTrimming="CharacterEllipsis" MaxWidth="450"/>
+    </StackPanel>
+   </StackPanel>
+   <StackPanel Name="SettingsPage" Visibility="Collapsed" Margin="0,22,0,20">
+     <TextBlock Text="微信设置" FontSize="19" FontWeight="DemiBold"/>
+     <Border CornerRadius="11" Background="#F6F6FC" Margin="0,17,0,4" Padding="15">
+      <Grid>
+       <StackPanel>
+        <TextBlock Name="WechatStatus" FontWeight="DemiBold" Text="检查微信运行状态"/>
+        <TextBlock Name="WechatInfo" Style="{StaticResource Meta}" Text="自动识别电脑版微信，不需要绑定微信号。" Margin="0,5,0,0"/>
+       </StackPanel>
+       <Button Name="Recheck" Style="{StaticResource Bare}" Foreground="{StaticResource Accent}" HorizontalAlignment="Right" Content="重新检测"/>
+      </Grid>
+     </Border>
+     <Grid Margin="0,16,0,17">
+      <StackPanel VerticalAlignment="Center">
+       <TextBlock Text="随微信启用" FontWeight="DemiBold"/>
+       <TextBlock Name="LinkInfo" Style="{StaticResource Meta}" Margin="0,5,0,0"/>
+      </StackPanel>
+      <CheckBox Name="Follow" Style="{StaticResource Switch}" HorizontalAlignment="Right" AutomationProperties.Name="随微信启用" ToolTip="开启后，在当前用户登录时运行轻润，等待微信启动"/>
+     </Grid>
+     <Border Height="1" Background="{StaticResource Line}"/>
+     <Grid Margin="0,15,0,16">
+      <StackPanel VerticalAlignment="Center">
+       <TextBlock Text="润色快捷键" FontWeight="DemiBold"/>
+       <TextBlock Name="HotLabel" Style="{StaticResource Meta}" Margin="0,5,0,0"/>
+      </StackPanel>
+      <ComboBox Name="Keys" Width="178" Style="{StaticResource Arrow}" HorizontalAlignment="Right"/>
+     </Grid>
+     <Border Height="1" Background="{StaticResource Line}"/>
+     <TextBlock Text="第一次使用" Margin="0,16,0,7" FontWeight="DemiBold"/>
+     <TextBlock Text="在微信「文件传输助手」中写一段测试文字，选中其中几个字后按快捷键。点击候选句，确认只有选中部分被替换即可，无需发送。" Style="{StaticResource Meta}" LineHeight="21" TextWrapping="Wrap" FontSize="13"/>
+     <TextBlock Text="建议微信与轻润都以普通权限运行。特殊版本无法识别时，可粘贴到「润色」页试写。" Margin="0,6,0,0" Style="{StaticResource Meta}" LineHeight="20" TextWrapping="Wrap"/>
+   </StackPanel>
+   <StackPanel Name="ApiPage" Visibility="Collapsed" Margin="0,22,0,20">
+    <TextBlock Text="模型服务" FontSize="19" FontWeight="DemiBold"/>
+    <Border Name="ServiceSummary" Visibility="Collapsed" Background="#F6F6FC" CornerRadius="12" Padding="15" Margin="0,16,0,0">
+     <Grid>
+      <StackPanel VerticalAlignment="Center">
+       <TextBlock Text="已保存自定义接口" FontSize="14" FontWeight="DemiBold"/>
+       <TextBlock Text="地址和模型名称默认隐藏，配置已加密。" Style="{StaticResource Meta}" Margin="0,4,0,0" FontSize="12"/>
+      </StackPanel>
+      <Button Name="EditApi" HorizontalAlignment="Right" VerticalAlignment="Center" Content="查看或修改" Style="{StaticResource Primary}"/>
+     </Grid>
+    </Border>
+    <StackPanel Name="ServiceFields">
+    <TextBlock Text="填写兼容 OpenAI Chat Completions 格式的接口信息。" Style="{StaticResource Meta}" Margin="0,5,0,5" FontSize="13" TextWrapping="Wrap"/>
+    <TextBlock Text="接口地址  ·  Base URL" Style="{StaticResource Label}"/>
+    <Border Style="{StaticResource Field}">
+      <Grid>
+       <TextBox Name="Url" Style="{StaticResource Entry}" MaxLength="1000" SpellCheck.IsEnabled="False" AutomationProperties.Name="接口地址"/>
+       <TextBlock Text="填写服务商提供的 HTTPS 地址" Foreground="#9295AA" Margin="3,0,0,0" IsHitTestVisible="False" VerticalAlignment="Center">
+        <TextBlock.Style>
+         <Style TargetType="TextBlock">
+          <Setter Property="Visibility" Value="Collapsed"/>
+          <Style.Triggers>
+           <DataTrigger Binding="{Binding Text, ElementName=Url}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+          </Style.Triggers>
+         </Style>
+        </TextBlock.Style>
+       </TextBlock>
+      </Grid>
+    </Border>
+    <TextBlock Name="UrlHelp" Style="{StaticResource Meta}" Text="可填写基础地址或完整的 /chat/completions 地址。本机回环支持 HTTP。" Margin="1,6,0,0" TextWrapping="Wrap" LineHeight="19"/>
+    <TextBlock Text="模型名称  ·  Model ID" Style="{StaticResource Label}"/>
+    <Border Style="{StaticResource Field}">
+     <Grid>
+      <TextBox Name="CustomModel" Style="{StaticResource Entry}" MaxLength="170" SpellCheck.IsEnabled="False" AutomationProperties.Name="模型名称"/>
+      <TextBlock Text="填写完整的模型标识，保留原有大小写" Foreground="#9295AA" Margin="3,0,0,0" IsHitTestVisible="False" VerticalAlignment="Center">
+       <TextBlock.Style>
+        <Style TargetType="TextBlock">
+         <Setter Property="Visibility" Value="Collapsed"/>
+         <Style.Triggers>
+          <DataTrigger Binding="{Binding Text, ElementName=CustomModel}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+         </Style.Triggers>
+        </Style>
+       </TextBlock.Style>
+      </TextBlock>
+     </Grid>
+    </Border>
+    <Grid Margin="1,13,0,7">
+     <TextBlock Text="密钥  ·  API Key" FontWeight="DemiBold" FontSize="13"/>
+     <TextBlock Name="SecretStatus" HorizontalAlignment="Right" Style="{StaticResource Meta}" Foreground="{StaticResource Accent}"/>
+    </Grid>
+    <Border Style="{StaticResource Field}">
+     <PasswordBox Name="Secret" MaxLength="4096" BorderThickness="0" Background="Transparent" VerticalContentAlignment="Center" PasswordChar="●" AutomationProperties.Name="接口密钥"/>
+    </Border>
+    <TextBlock Name="KeyHelp" Margin="1,7,0,0" Style="{StaticResource Meta}" LineHeight="19" TextWrapping="Wrap"/>
+    <Grid Margin="0,18,0,0">
+     <CheckBox Name="ClearSecret" Content="清除已保存的密钥" VerticalAlignment="Center" Foreground="{StaticResource Sub}" FontSize="12.5"/>
+     <Button Name="SaveApi" Content="保存配置" HorizontalAlignment="Right" Style="{StaticResource Primary}" MinWidth="104"/>
+    </Grid>
+    </StackPanel>
+    <TextBlock Name="ApiFeedback" Visibility="Collapsed" TextWrapping="Wrap" Margin="1,10,0,0" FontSize="12.5" LineHeight="19"/>
+   </StackPanel>
+   <TextBlock Name="Msg" Visibility="Collapsed" FontSize="12.5" TextWrapping="Wrap" Foreground="#A34B28" Margin="1,0,0,14"/>
+  </StackPanel>
+  <Border Background="#FAFAFD" CornerRadius="0,0,17,17" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Line}" Padding="23,10,20,10">
+   <Grid>
+    <StackPanel Orientation="Horizontal">
+     <Ellipse Name="Dot" Width="7" Height="7" Margin="1,0,7,0"/>
+     <TextBlock Name="State" Style="{StaticResource Meta}"/>
+     <TextBlock Text="  ·  " Style="{StaticResource Meta}"/>
+     <TextBlock Name="ActiveModel" Style="{StaticResource Meta}" TextTrimming="CharacterEllipsis" MaxWidth="158"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+     <Button Name="Quit" Style="{StaticResource Bare}" Content="退出" Margin="0,0,8,0"/>
+     <Button Name="Tray" Content="收起到托盘" Background="#EDEDF6" Height="32"/>
+    </StackPanel>
+   </Grid>
+  </Border>
+ </StackPanel>
+ </Border>
+</Window>

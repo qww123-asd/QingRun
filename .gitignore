@@ -1,0 +1,16 @@
+*.exe
+*.ico
+*.pdb
+*.tmp
+*.bin
+.env
+.env.*
+options.txt
+*.user
+.vs/
+bin/
+obj/
+TestClick.*.cs
+TestClipboard.*.cs
+*.png
+!screenshot-*.png

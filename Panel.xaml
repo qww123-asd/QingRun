@@ -1,0 +1,36 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="轻润 · 润色预览" Width="457" SizeToContent="Height" ShowInTaskbar="False" Topmost="True" ShowActivated="False" Focusable="False" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize">
+ <Border Style="{StaticResource Shell}" Padding="15,12,15,14">
+  <StackPanel>
+   <Grid>
+    <StackPanel Orientation="Horizontal">
+     <Image Source="{StaticResource Mark}" Height="23" Width="23"/>
+     <TextBlock Text="轻润" FontSize="15" Margin="8,0,0,0" FontWeight="DemiBold" VerticalAlignment="Center"/>
+    </StackPanel>
+    <Border Name="Modes" Background="#F2F2F8" Padding="3" CornerRadius="9" HorizontalAlignment="Right" Margin="0,0,41,0">
+      <UniformGrid Rows="1" Columns="3">
+        <RadioButton Name="Polite" Style="{StaticResource Tab}" Content="礼貌" Focusable="False" Height="28"/>
+        <RadioButton Name="Natural" Style="{StaticResource Tab}" Content="自然" Focusable="False" Height="28"/>
+        <RadioButton Name="Concise" Style="{StaticResource Tab}" Content="简洁" Focusable="False" Height="28"/>
+      </UniformGrid>
+    </Border>
+    <Button x:Name="Dismiss" HorizontalAlignment="Right" Content="&#xE8BB;" Style="{StaticResource Bare}" FontFamily="Segoe MDL2 Assets" ToolTip="放弃这次润色" Focusable="False" FontSize="11"/>
+   </Grid>
+   <Border Name="OriginalArea" BorderThickness="2,0,0,0" BorderBrush="#C8C4F3" Padding="9,0,0,0" Margin="1,13,0,0">
+     <TextBlock Name="Original" Style="{StaticResource Meta}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" FontSize="13"/>
+   </Border>
+   <ProgressBar Name="Progress" Foreground="#7268EE" Height="2" Margin="0,13,0,0" BorderThickness="0" Background="#E4E4F4" IsIndeterminate="True"/>
+   <ScrollViewer Focusable="False" Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="285" Margin="0,11,0,5">
+    <StackPanel>
+      <TextBlock x:Name="Suggestion" Margin="2,2,2,5" TextWrapping="Wrap" FontSize="15" LineHeight="24" Foreground="#1E2030"/>
+      <StackPanel Name="Choices"/>
+    </StackPanel>
+   </ScrollViewer>
+   <TextBlock Name="Note" Style="{StaticResource Meta}" TextWrapping="Wrap" Margin="1,2,0,6"/>
+   <Grid Name="Actions">
+    <TextBlock Name="Hint" Style="{StaticResource Meta}" Margin="2,0,78,0" TextWrapping="Wrap"/>
+    <Button Name="Again" Style="{StaticResource Bare}" Content="换一组" HorizontalAlignment="Right" Foreground="{StaticResource Accent}" Focusable="False" Height="28"/>
+   </Grid>
+  </StackPanel>
+ </Border>
+</Window>
